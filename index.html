@@ -23,14 +23,20 @@
     <div class="stage">
       <canvas class="horizon" id="horizon" aria-hidden="true"></canvas>
       <figure class="figure" aria-hidden="true">
-        <svg id="optics" viewBox="0 0 800 400" fill="none">
-          <rect class="slab" x="340" y="70" width="120" height="260" rx="2"/>
-          <line class="normal" x1="300" y1="180" x2="500" y2="180"/>
-          <g id="spectrum"></g>
-          <line id="reflect" class="ray reflect" x1="0" y1="0" x2="0" y2="0"/>
-          <line id="in" class="ray beam" x1="0" y1="0" x2="0" y2="0"/>
-          <line id="mid" class="ray beam" x1="0" y1="0" x2="0" y2="0"/>
-          <line id="out" class="ray beam" x1="0" y1="0" x2="0" y2="0"/>
+        <!-- The logo. assets/lighthouse.js turns the beam; as drawn here it is the logo at rest. -->
+        <svg id="lighthouse" viewBox="0 0 512 512">
+          <defs>
+            <clipPath id="tile"><path d="M72 0H440A72 72 0 0 1 512 72V440A72 72 0 0 1 440 512H72A72 72 0 0 1 0 440V72A72 72 0 0 1 72 0Z"/></clipPath>
+            <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="186" y1="187" x2="900" y2="500"><stop offset="0" stop-color="#FFC233" stop-opacity=".9"/><stop offset=".45" stop-color="#FFC233" stop-opacity=".5"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></linearGradient>
+            <radialGradient id="glare"><stop offset="0" stop-color="#fffbe9"/><stop offset=".16" stop-color="#ffe9ae" stop-opacity=".85"/><stop offset=".45" stop-color="#FFC233" stop-opacity=".28"/><stop offset="1" stop-color="#FFC233" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path id="cast" fill="url(#fade)" opacity="0"/>
+          <path d="M72 0H440A72 72 0 0 1 512 72V440A72 72 0 0 1 440 512H72A72 72 0 0 1 0 440V72A72 72 0 0 1 72 0Z" fill="#2B3FF2"/>
+          <g clip-path="url(#tile)"><path id="behind" d="M284 136L512 168.03V438.64L284 238Z" fill="#FFC233"/></g>
+          <path d="M102.0 137.2L104.6 136.7L108.2 136.0L112.8 135.1L118.3 134.1L124.7 133.1L132.0 132.0L139.9 131.1L148.4 130.2L157.3 129.4L166.7 128.9L176.3 128.5L186.0 128.4L195.7 128.5L205.3 128.9L214.7 129.4L223.6 130.2L232.1 131.1L240.0 132.0L247.3 133.1L253.7 134.1L259.2 135.1L263.8 136.0L267.4 136.7L270.0 137.2L270.0 236.8L267.4 237.3L263.8 238.0L259.2 238.9L253.7 239.9L247.3 240.9L240.0 242.0L232.1 242.9L223.6 243.8L214.7 244.6L205.3 245.1L195.7 245.5L186.0 245.6L176.3 245.5L166.7 245.1L157.3 244.6L148.4 243.8L139.9 242.9L132.0 242.0L124.7 240.9L118.3 239.9L112.8 238.9L108.2 238.0L104.6 237.3L102.0 236.8Z" fill="#FFC233"/>
+          <path d="M178 48H194L286 112H86ZM84 262H288V292H84ZM121 304H251L278 512H94Z" fill="#fff"/>
+          <g clip-path="url(#tile)"><path id="front" fill="#FFC233" opacity="0"/></g>
+          <circle id="flare" cx="186" cy="187" r="420" fill="url(#glare)" opacity="0"/>
         </svg>
       </figure>
       <header class="brand">
@@ -167,7 +173,7 @@
     <p class="foot-copy">&copy; <span id="year">2026</span> Refractive Labs</p>
   </footer>
 
-  <script src="assets/optics.js"></script>
+  <script src="assets/lighthouse.js"></script>
   <script src="assets/grid.js"></script>
   <script src="assets/chart.js"></script>
 </body>
