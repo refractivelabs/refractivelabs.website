@@ -9,7 +9,7 @@
   const ctx = cv.getContext('2d');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const HY = 0.58;         // horizon height as a fraction of the stage (base of the logo)
+  const HY = 0.58;         // horizon height as a fraction of the stage (base of the lighthouse; style.css uses it too)
   const CAM = 1;           // camera height above the floor (world units)
   const CELL = 0.32;       // spacing between scanlines (world units)
   const NEAR = 0.9, FAR = 60;

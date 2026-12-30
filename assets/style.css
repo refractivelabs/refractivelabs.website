@@ -37,8 +37,9 @@ body {
   padding: 0 6vw;
   overflow: hidden;
 }
-.figure { margin: 0; width: min(56vw, 34vh, 320px); position: relative; z-index: 1; }
-.brand { position: relative; z-index: 2; }
+/* The base of the tower stands on the horizon, which grid.js draws at 58% of the stage. */
+.figure { margin: 0; position: absolute; left: 50%; bottom: 42%; width: min(80vw, 42vh); transform: translateX(-50%); z-index: 1; }
+.brand { position: absolute; top: calc(58% + 5vh); left: 0; right: 0; text-align: center; z-index: 2; }
 .cue { z-index: 1; }
 
 /* ---- horizon grid (canvas) ----
@@ -52,10 +53,8 @@ body {
 
 .figure svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-.mark { fill: #d7d7d7; }
-.cut { fill: var(--bg); }
 .brand h1 { margin: 0; line-height: 0; }
-.brand h1 svg { width: min(74vw, 400px); height: auto; fill: #d7d7d7; overflow: visible; filter: drop-shadow(0 0 10px var(--bg)) drop-shadow(0 0 4px var(--bg)); }
+.brand h1 svg { width: min(74vw, 400px); height: auto; fill: #fff; overflow: visible; filter: drop-shadow(0 0 10px var(--bg)) drop-shadow(0 0 4px var(--bg)); }
 .brand .tagline {
   margin: .9rem 0 0;
   font-size: clamp(.85rem, 1.6vw, 1rem);
