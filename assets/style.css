@@ -1,19 +1,13 @@
 :root {
-  --bg: #f7f6f2;
+  --bg: #fff;
+  --blue: #10069f;      /* the logo blue, Pantone Blue 072 C */
+  --light: #ffc845;     /* only ever used for light */
+  --serif: "Instrument Serif", Georgia, serif;
   --ink: #14161a;
-  --muted: #8a8f98;
+  --muted: #6b7079;
   --line: #14161a;
   --glow-l: 46%;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1013;
-    --ink: #eceef2;
-    --muted: #6f7580;
-    --line: #eceef2;
-    --glow-l: 60%;
-  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -26,56 +20,51 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- hero ---- */
-/* The extra height is the scroll distance for one turn of the beam: one short scroll on any screen. */
-.hero { height: calc(100vh + 300px); position: relative; }
-.stage {
-  position: sticky; top: 0;
-  height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2rem;
-  padding: 0 6vw;
-  overflow: hidden;
-}
-/* The base of the tower stands on the horizon, which grid.js draws at 58% of the stage. */
-.figure { margin: 0; position: absolute; left: 50%; bottom: 42%; width: min(80vw, 42vh); transform: translateX(-50%); z-index: 1; }
-.brand { position: absolute; top: calc(58% + 5vh); left: 0; right: 0; text-align: center; z-index: 2; }
-.cue { z-index: 1; }
+/* ---- top of every page ---- */
+:root { --side: max(6vw, calc((100vw - 1180px) / 2)); }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 1.6rem var(--side); }
+.top nav { display: flex; gap: 1.8rem; }
+.top nav a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 400; }
+.top nav a:hover { color: var(--blue); }
+.logo { display: flex; align-items: center; }
+.logo .mark { width: 61px; height: 40px; margin: 0 5px 0 -15px; overflow: visible; }
+.logo img { width: 150px; height: auto; }
+.tower { fill: var(--blue); } .panes { fill: #fff; } .ray { fill: var(--light); }
+/* Hover: the lighthouse sways while its beam goes round. scene.js lets the last turn finish. */
+.mark .ray { transform-origin: 186px 187px; } .mark .tower { transform-origin: 186px 512px; }
+.dance .ray { animation: turn 1.5s linear infinite; } .dance .tower { animation: sway 1.5s ease-in-out infinite; }
+@keyframes turn { 0%, 100% { transform: scaleX(1); } 12.5%, 87.5% { transform: scaleX(.71); } 25%, 75% { transform: scaleX(0); } 37.5%, 62.5% { transform: scaleX(-.71); } 50% { transform: scaleX(-1); } }
+@keyframes sway { 0%, 50%, 100% { transform: none; } 25% { transform: rotate(-7deg) translateY(-14px); } 75% { transform: rotate(7deg) translateY(-14px); } }
 
-/* ---- horizon grid (canvas) ----
-   The stage is always dark: the effect is a glowing horizon on black. */
-.stage {
-  --bg: #050507; --ink: #eceef2; --muted: #7a808a; --line: #eceef2;
-  --glow-l: 60%;
-  background: var(--bg); color: var(--ink);
-}
-.horizon { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; width: 100%; height: 100%; }
-
-.figure svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-.brand h1 { margin: 0; line-height: 0; }
-.brand h1 svg { width: min(74vw, 400px); height: auto; fill: #fff; overflow: visible; filter: drop-shadow(0 0 10px var(--bg)) drop-shadow(0 0 4px var(--bg)); }
-.brand .tagline {
-  margin: .9rem 0 0;
-  font-size: clamp(.85rem, 1.6vw, 1rem);
-  font-weight: 400;
-  letter-spacing: .02em;
-  text-align: center;
-  color: var(--muted);
-  text-shadow: 0 0 14px var(--bg), 0 0 6px var(--bg);
-}
-.cue {
-  position: absolute; bottom: 2rem; left: 0; right: 0;
-  margin: 0; text-align: center;
-  font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
-  color: var(--muted);
-}
+/* ---- front page ---- */
+.lead { margin: 7vh var(--side) 0; max-width: 12em; font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 7vw, 5.8rem); line-height: 1; letter-spacing: -.02em; }
+.scene { overflow: hidden; margin: 2vh 0 16vh; touch-action: pan-y; }
+.scene svg { display: block; width: 100%; height: clamp(280px, 62vh, 620px); overflow: visible; }
+.ln { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; } .ln.thin { stroke-width: .8; } .ln.paper { fill: #fff; }
+.light { fill: var(--light); opacity: .55; } .hull { fill: var(--blue); } .stripe { fill: none; stroke: #fff; stroke-width: 2.5; }
+.glow { fill: none; stroke: var(--light); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .spark, .die { fill: var(--light); } .tip { fill: var(--blue); } .die { stroke: var(--blue); stroke-width: 1; }
+/* Chips on the ships: when lit, light runs along each path in order (d0, d1, d2). */
+.chip .glow { stroke-width: 2.8; stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; opacity: 0; transition: opacity .35s, stroke-dashoffset 0s .35s; }
+.chip.on .glow { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .5s linear, opacity 0s; } .chip.on .d1 { transition-delay: .45s; } .chip.on .d2 { transition-delay: .9s; } .chip.on .slow { transition-duration: 3s, 0s; }
+.chip .pulse { stroke-linecap: butt; stroke-dasharray: .17 .16; } .chip.on .pulse { animation: bits .7s linear infinite; } .chip .amp { stroke: var(--blue); }
+.chip.on .alt { animation: route 2.4s 1s steps(1) infinite; } .chip.on .alt.two { animation-delay: -.2s; }
+@keyframes bits { from { stroke-dashoffset: .33; } to { stroke-dashoffset: 0; } } @keyframes route { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+#name { font-family: var(--sans); font-size: 15px; font-weight: 400; fill: var(--blue); transition: opacity .25s; }
+@media (max-width: 760px) { #name { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .chip.on .glow { animation: none; transition: none; } }
+.idea { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8vw; align-items: center; margin: 0 var(--side) 18vh; }
+.idea svg { display: block; width: 100%; height: auto; }
+.idea h2 { margin: 0 0 1.1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.06; letter-spacing: -.015em; }
+.idea p { margin: 0; max-width: 34em; font-size: 1.08rem; line-height: 1.6; color: #4a4f58; }
+.more { margin: 0 var(--side) 10vh; } .more a { color: var(--blue); font-size: 1.08rem; font-weight: 400; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+@media (max-width: 760px) { .idea { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 12vh; } .lead { margin-top: 4vh; } .scene { margin: 5vh 0 10vh; } .scene svg { height: auto; } .logo img { width: 124px; } .top nav { gap: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dance .ray, .dance .tower { animation: none; } }
 
 /* ---- essay ---- */
-.essay { padding: 10vh 6vw 6vh; }
+.essay { padding: 8vh 6vw 0; }
 .chapter {
   max-width: 60ch;
-  margin: 0 auto 22vh;
+  margin: 0 auto 14vh;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   line-height: 1.65;
 }
@@ -86,42 +75,22 @@ body {
 }
 .chapter h2 {
   margin: 0 0 1.2em;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 300;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-.closing { text-align: center; margin-bottom: 8vh; }
-.wordmark-small { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.03em; margin-bottom: .4rem !important; }
-.est { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
-
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .hero { height: 100vh; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
 
-.foot {
-  max-width: 60ch;
-  margin: 0 auto;
-  padding: 4vh 6vw 4rem;
-  font-size: .85rem; font-weight: 400; line-height: 1.6;
-  color: var(--muted); text-align: center;
-}
-.foot p { margin: 0 0 .35rem; }
-.foot a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--muted); }
-.foot-copy { margin-top: 1.2rem !important; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding: 3rem var(--side); font-size: .85rem; font-weight: 400; color: var(--muted); }
+.foot p { margin: 0; }
 
 /* ---- scaling chart (chapter 1) ---- */
 .chart {
   --s-flops: #2a78d6; --s-dram: #eb6834; --s-ic: #1baf7a;
   --grid: rgba(20, 22, 26, .10); --axis: rgba(20, 22, 26, .25);
   margin: 2.5rem 0 2rem; font-size: .85rem;
-}
-@media (prefers-color-scheme: dark) {
-  .chart { --s-flops: #3987e5; --s-dram: #d95926; --s-ic: #199e70; --grid: rgba(236, 238, 242, .10); --axis: rgba(236, 238, 242, .25); }
 }
 .chart-legend { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--muted); }
 .chart-legend li { display: flex; align-items: center; gap: .5rem; }
@@ -159,8 +128,6 @@ body {
 @media (max-width: 600px) { .lbl { font-size: 16px; } }
 
 /* ---- sub pages (careers) ---- */
-.topbar { padding: 1.4rem 6vw; }
-.topbar .home { color: var(--ink); text-decoration: none; font-weight: 400; letter-spacing: -0.02em; font-size: 1.05rem; }
 .careers { padding: 3vh 4vw 6vh; display: flex; flex-direction: column; align-items: center; gap: 3rem; }
 .careers .chapter { margin: 0 auto 4vh; }
 /* readout */
@@ -181,8 +148,6 @@ body {
 .copy { font: inherit; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
         background: none; border: 1px solid var(--muted); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
 .copy:hover { color: var(--ink); border-color: var(--ink); }
-.foot-links { margin-bottom: 1rem !important; }
-.foot-links a { color: var(--ink); font-weight: 300; font-size: .95rem; text-decoration: none; border-bottom: 1px solid var(--muted); }
 
 /* ---- mesh (careers) ---- */
 .meshpage { padding: 2vh 3vw 4vh; display: flex; justify-content: center; }
