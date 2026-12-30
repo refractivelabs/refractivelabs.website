@@ -7,6 +7,7 @@ Static marketing site for Refractive Labs, hosted on GitHub Pages.
 - `careers/` — careers page and role descriptions
 - `assets/style.css` — styles
 - `assets/scene.js` — the logo's dance on hover, and the front page drawing: ships carrying chips past the lighthouse, whose beam follows the pointer
+- `assets/apply.js` — the application form on every careers page; it posts to the separate `apply` service, and the person appears in the Inbox column in Talent
 - `assets/favicon.svg` — favicon
 - `CNAME` — custom domain for GitHub Pages (do not delete)
 - `.nojekyll` — serve files as-is, no Jekyll processing
