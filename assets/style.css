@@ -142,12 +142,21 @@ body {
 @media (max-width: 720px) { .readout { grid-template-columns: repeat(3, 1fr); } }
 .heater { fill: #ff6a3d; stroke: var(--line); stroke-width: 1; opacity: .25; }
 .challenge { padding-left: 1rem; border-left: 1px solid var(--muted); }
-.email { margin-top: 2rem; font-size: 1.15rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.obf { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95rem; letter-spacing: .01em; white-space: nowrap; }
-.obf .at { color: var(--muted); }
-.copy { font: inherit; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
-        background: none; border: 1px solid var(--muted); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
-.copy:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---- application form ---- */
+.apply { margin-top: 2rem; }
+.apply form { display: grid; gap: 1.5rem; }
+.apply label { display: grid; gap: .45rem; font-size: .95rem; font-weight: 500; line-height: 1.4; }
+.apply input { width: 100%; box-sizing: border-box; font: 400 1rem/1.5 var(--sans); color: var(--ink); background: #fff; border: 1px solid #8a8f98; border-radius: 6px; padding: .7rem .85rem; }
+.apply input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.apply [aria-invalid] { border-color: #b3261e; }
+.apply .drop { position: relative; cursor: pointer; } .apply .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
+.apply .file { border: 1px dashed #8a8f98; border-radius: 6px; padding: 1.4rem 1rem; text-align: center; font-weight: 400; color: #4a4f58; overflow-wrap: anywhere; } .apply .file b { font-weight: 500; color: var(--blue); }
+.apply .drop:hover .file, .apply .over .file { border-color: var(--blue); background: #f5f5fd; } .apply .drop input:focus-visible ~ .file { outline: 2px solid var(--blue); outline-offset: 1px; } .apply .drop [aria-invalid] ~ .file { border-color: #b3261e; }
+.apply .trap { position: absolute; left: -9999px; }
+.apply button { justify-self: start; font: 500 1rem/1 var(--sans); color: #fff; background: var(--blue); border: 0; border-radius: 6px; padding: 1rem 1.6rem; cursor: pointer; } .apply button:hover { background: #0b0470; } .apply button:disabled { opacity: .6; cursor: default; } .apply button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.apply .say { margin: 0; color: #b3261e; font-size: .95rem; } .apply .say:empty { display: none; }
+.apply .done { font-size: 1.15rem; color: var(--blue); outline: 0; }
 
 /* ---- mesh (careers) ---- */
 .meshpage { padding: 2vh 3vw 4vh; display: flex; justify-content: center; }
