@@ -3,7 +3,6 @@
   --ink: #14161a;
   --muted: #8a8f98;
   --line: #14161a;
-  --slab: rgba(20, 22, 26, .045);
   --glow-l: 46%;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
@@ -13,7 +12,6 @@
     --ink: #eceef2;
     --muted: #6f7580;
     --line: #eceef2;
-    --slab: rgba(236, 238, 242, .06);
     --glow-l: 60%;
   }
 }
@@ -29,37 +27,30 @@ body {
 }
 
 /* ---- hero ---- */
-.hero { height: 320vh; position: relative; }
+/* The extra height is the scroll distance for one turn of the beam: two short scrolls on any screen. */
+.hero { height: calc(100vh + 600px); position: relative; }
 .stage {
   position: sticky; top: 0;
   height: 100vh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2rem;
   padding: 0 6vw;
+  overflow: hidden;
 }
-.figure { margin: 0; width: min(100%, 720px); position: relative; z-index: 1; }
-.brand { position: relative; z-index: 1; }
+.figure { margin: 0; width: min(56vw, 34vh, 320px); position: relative; z-index: 1; }
+.brand { position: relative; z-index: 2; }
 .cue { z-index: 1; }
 
 /* ---- horizon grid (canvas) ----
    The stage is always dark: the effect is a glowing horizon on black. */
 .stage {
   --bg: #050507; --ink: #eceef2; --muted: #7a808a; --line: #eceef2;
-  --slab: rgba(236, 238, 242, .06); --glow-l: 60%;
+  --glow-l: 60%;
   background: var(--bg); color: var(--ink);
 }
-.stage .disp { mix-blend-mode: screen; }
 .horizon { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; width: 100%; height: 100%; }
 
 .figure svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-.slab { fill: var(--slab); stroke: var(--line); stroke-width: 1.2; }
-.normal { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 5; opacity: .35; }
-.ray { stroke-width: 2; stroke-linecap: round; }
-.beam { stroke: var(--line); }
-.reflect { stroke: var(--line); stroke-width: 1.2; }
-.disp { stroke-width: 1.6; opacity: 0; mix-blend-mode: multiply; }
-@media (prefers-color-scheme: dark) { .disp { mix-blend-mode: screen; } }
 
 .brand h1 {
   margin: 0;
@@ -114,6 +105,7 @@ body {
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .hero { height: 100vh; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
