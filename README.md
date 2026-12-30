@@ -13,7 +13,7 @@ Static marketing site for Refractive Labs, hosted on GitHub Pages.
 
 Edit the HTML/CSS directly and push to `main`. GitHub Pages redeploys automatically within a minute or two.
 
-When you change `style.css` or `lighthouse.js`, raise the `?v=` number where `index.html` loads it. Browsers keep the old file for up to 10 minutes otherwise.
+When you change `style.css`, `lighthouse.js` or `grid.js`, raise the `?v=` number where `index.html` loads it. Browsers keep the old file for up to 10 minutes otherwise.
 
 ## Local preview
 

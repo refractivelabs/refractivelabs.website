@@ -32,7 +32,8 @@
     return c0.map((v, i) => Math.round(v + (c1[i] - v) * t));
   }
   const FLOOR = [[255, 205, 130], [255, 70, 70]];      // at horizon -> nearest
-  const CEIL = [[255, 130, 210], [190, 40, 130]];
+  // Pantone Blue 072 C (#10069F, the logo's blue), brightened so thin lines show on black.
+  const CEIL = [[88, 92, 255], [44, 34, 224]];
 
   function hline(y, rgb, a, w) {
     ctx.lineWidth = w; ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
@@ -46,7 +47,7 @@
 
     // Haze hugging the horizon: blue above, warm below.
     let g = ctx.createLinearGradient(0, hy - H * 0.3, 0, hy);
-    g.addColorStop(0, 'rgba(50,40,190,0)'); g.addColorStop(1, 'rgba(70,50,220,.18)');
+    g.addColorStop(0, 'rgba(16,6,159,0)'); g.addColorStop(1, 'rgba(16,6,159,.6)');
     ctx.fillStyle = g; ctx.fillRect(0, hy - H * 0.3, W, H * 0.3);
     g = ctx.createLinearGradient(0, hy, 0, hy + H * 0.14);
     g.addColorStop(0, 'rgba(255,110,50,.22)'); g.addColorStop(1, 'rgba(255,60,60,0)');
@@ -74,7 +75,7 @@
       const a = 0.28 + 0.5 * Math.pow(1 - d, 1.2);
       const w = 1 + 0.8 * d;
       hline(hy + dy, mix(FLOOR[0], FLOOR[1], Math.pow(d, 0.6)), a, w);
-      hline(hy - dy, mix(CEIL[0], CEIL[1], Math.pow(d, 0.6)), a * 0.75, w);
+      hline(hy - dy, mix(CEIL[0], CEIL[1], Math.pow(d, 0.6)), a * 0.95, w);
     }
 
     // Horizon: a hot core with a soft bloom.
