@@ -5,7 +5,7 @@
   'use strict';
   const hero = document.getElementById('hero'), cue = document.getElementById('cue');
   const $ = (id) => document.getElementById(id);
-  const cast = $('cast'), behind = $('behind'), front = $('front'), flare = $('flare'), fade = $('fade');
+  const cast = $('cast'), behind = $('behind'), front = $('front'), flare = $('flare'), lattice = $('lattice'), fade = $('fade');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const LX = 186, LY = 187;          // lantern centre in the logo (viewBox 512)
@@ -17,6 +17,9 @@
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join() + ')';
+  const DARK = [5, 5, 7], GOLD = [255, 194, 51], SHADE = [205, 138, 30], HOT = [255, 236, 180];   // DARK is the stage, --bg
 
   function project(x, y, z) {
     const s = VIEW / (VIEW - z);
@@ -57,15 +60,16 @@
 
     // In front of the tower for the first half of the turn, behind it for the second.
     const toward = smooth(sin * 4), facing = Math.pow(Math.max(0, sin), 3);
-    front.setAttribute('opacity', (toward * (0.92 - 0.42 * facing)).toFixed(3));
-    // Pointing away it is shaded, not see-through: yellow over the blue would turn muddy.
-    const away = Math.max(0, -sin);
-    behind.setAttribute('fill', `rgb(${Math.round(255 - 50 * away)},${Math.round(194 - 56 * away)},${Math.round(51 - 21 * away)})`);
+    front.setAttribute('opacity', (toward * (0.92 - 0.3 * facing)).toFixed(3));
+    // The logo is unlit at rest. The lamp comes on as the turn starts, shining through the lattice, and goes out at the end.
+    const lit = smooth(Math.min(turn, 1 - turn) / 0.1), away = Math.max(0, -sin), beam = GOLD.map((v, i) => v + (SHADE[i] - v) * away);
+    behind.style.fill = mix(DARK, beam, lit);
+    lattice.style.fill = mix(DARK, HOT.map((v, i) => v + (GOLD[i] - v) * away), lit);
 
     // Beyond the logo the beam shows only while turning, dimmer when it points away.
     const end = FAR * (0.95 - 0.12 * Math.abs(sin)), [fx, fy] = project(end * cos, drop(end), end * sin), [nx, ny] = project(NEAR * cos, 0, NEAR * sin);
     fade.setAttribute('x1', nx); fade.setAttribute('y1', ny); fade.setAttribute('x2', fx); fade.setAttribute('y2', fy);
-    cast.setAttribute('opacity', (smooth(Math.min(turn, 1 - turn) / 0.1) * (0.8 + 0.2 * sin)).toFixed(3));
+    cast.setAttribute('opacity', (lit * (0.8 + 0.2 * sin)).toFixed(3));
 
     // The flash as it sweeps past the viewer.
     const [gx, gy] = project(NEAR * cos, 0, NEAR * sin);
