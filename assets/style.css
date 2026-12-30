@@ -27,8 +27,8 @@ body {
 }
 
 /* ---- hero ---- */
-/* The extra height is the scroll distance for one turn of the beam: two short scrolls on any screen. */
-.hero { height: calc(100vh + 600px); position: relative; }
+/* The extra height is the scroll distance for one turn of the beam: one short scroll on any screen. */
+.hero { height: calc(100vh + 300px); position: relative; }
 .stage {
   position: sticky; top: 0;
   height: 100vh;

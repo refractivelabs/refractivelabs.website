@@ -96,7 +96,7 @@
     const range = hero.offsetHeight - window.innerHeight;
     const p = !still && range > 0 ? clamp(window.scrollY / range, 0, 1) : 0;
     const dt = Math.min(50, now - last); last = now;
-    shown = shown === null || Math.abs(p - shown) < 0.0005 ? p : shown + (p - shown) * (1 - Math.exp(-dt / 110));
+    shown = shown === null || Math.abs(p - shown) < 0.0005 ? p : shown + (p - shown) * (1 - Math.exp(-dt / 70));
     render(shown);
     reveal();
     running = shown !== p;
