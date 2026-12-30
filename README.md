@@ -2,9 +2,11 @@
 
 Static marketing site for Refractive Labs, hosted on GitHub Pages.
 
-- `index.html` — the single-page site
+- `index.html` — front page: one line, one large drawing, three short ideas
+- `essay/` — the full essay and its chart
+- `careers/` — careers page and role descriptions
 - `assets/style.css` — styles
-- `assets/lighthouse.js` — the logo in the hero: scrolling turns its beam once, in 3D
+- `assets/scene.js` — the logo's dance on hover, and the front page drawing: ships carrying chips past the lighthouse, whose beam follows the pointer
 - `assets/favicon.svg` — favicon
 - `CNAME` — custom domain for GitHub Pages (do not delete)
 - `.nojekyll` — serve files as-is, no Jekyll processing
@@ -13,7 +15,7 @@ Static marketing site for Refractive Labs, hosted on GitHub Pages.
 
 Edit the HTML/CSS directly and push to `main`. GitHub Pages redeploys automatically within a minute or two.
 
-When you change `style.css`, `lighthouse.js` or `grid.js`, raise the `?v=` number where `index.html` loads it. Browsers keep the old file for up to 10 minutes otherwise.
+When you change `style.css` or `scene.js`, raise the `?v=` number on every page that loads it. Browsers keep the old file for up to 10 minutes otherwise.
 
 ## Local preview
 
